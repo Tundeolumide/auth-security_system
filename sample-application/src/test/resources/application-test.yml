@@ -1,0 +1,9 @@
+security:
+  jwt:
+    secret: "dGVzdC1zZWNyZXQta2V5LXRoYXQtaXMtbG9uZy1lbm91Z2gtZm9yLXRlc3Rpbmcx"
+    expiration-ms: 3600000
+    issuer: test-issuer
+
+spring:
+  jpa:
+    show-sql: false

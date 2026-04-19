@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: sample-application
+  datasource:
+    url: jdbc:h2:mem:authdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true        # http://localhost:8080/h2-console  (dev only)
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    open-in-view: false
+
+# ── JWT configuration (overrides starter defaults) ────────────────────────────
+security:
+  jwt:
+    # IMPORTANT: Replace with a strong, randomly generated 256-bit (32-byte)
+    # Base64-encoded key before deploying to any non-local environment.
+    # Generate one with: openssl rand -base64 32
+    # openssl rand -base64 32. Paul Olukayode generate the key
+    secret: "nOM9Tn/zqy1KlvipUHg7VkiEAkAGQDBLnBHGST2ko1E="
+    expiration-ms: 3600000   # 1 hour
+    issuer: sample-application
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logging:
+  level:
+    com.example.app: DEBUG
+    com.security.starter: INFO
+    org.springframework.security: WARN
